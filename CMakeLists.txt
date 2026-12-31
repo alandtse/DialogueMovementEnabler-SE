@@ -271,6 +271,11 @@ target_include_directories(
 		"$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
 )
 
+include(FetchContent)
+FetchContent_Declare(EmbedLicenses GIT_REPOSITORY https://github.com/alandtse/embed-licenses.git GIT_TAG v0.2.0)
+FetchContent_MakeAvailable(EmbedLicenses)
+target_embed_licenses(${PROJECT_NAME} BUNDLED "${CommonLibPath}" "${CommonLibPath}/extern/openvr" EXCLUDE boost-cmake boost-uninstall)
+
 # ---- Post build ----
 
 if (COPY_BUILD)
